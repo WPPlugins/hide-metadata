@@ -1,0 +1,42 @@
+=== Hide/Remove Metadata ===
+Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan, dreamsapana
+Donate link: https://catchplugins.com/plugins/hide-metadata/
+Tags: hide, hide author, show hide author, hide posted-on, date, byline, author, hide meta
+Requires at least: 4.8
+Tested up to: 5.2
+Stable tag: trunk
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Hide/Remove Metadata is a free, simple yet extremely handy WordPress plugin that helps you hide author and published date either by CSS or PHP from your website effortlessly.
+
+== Description ==
+
+Hide/Remove Metadata is a free, simple yet extremely handy WordPress plugin that helps you hide or remove author and published date from your website effortlessly. The plugin is super easy to use and comes with only the essential features to hide or remove author and date. Simple and straight. There are times when you might not want to publicize the author’s name or the date when the article was published; Hide/Remove Metadata is perfect for situations like these. You can also choose to hide only one of them, either author or date. And if you want both of them to stay hidden, you can turn on the Hide option for both. Hide/Remove Metadata is extremely useful and takes less than a minute to set up. You can either completely or partially hide the author’s information and published date. Select CSS to partially hide them or select PHP to completely remove the information. The hide author and date plugin comes with a responsive design, which means your website will not be affected in any way; it will look as beautiful as it was. Download Hide/Remove Metadata today!
+
+== Screenshot ==
+1. Main Page
+
+== Installation ==
+
+The easy way (via Dashboard) :
+
+* Go to Plugins > Add New
+* Type in the **Hide/Remove Metadata** in Search Plugins box
+* Click Install Now to install the plugin
+* After Installation click activate to start using the **Hide/Remove Metadata**
+* Go to **Hide/Remove Metadata** from Dashboard menu
+
+Not so easy way (via FTP) :
+
+* Download the **Hide/Remove Metadata**
+* Unarchive **Hide/Remove Metadata** plugin
+* Copy folder with hide-metadata.zip
+* Open the ftp \wp-content\plugins\
+* Paste the plug-ins folder in the folder
+* Go to admin panel => open item "Plugins" => activate **Hide/Remove Metadata**
+* Go to **Hide/Remove Metadata** from Dashboard menu
+
+== Changelog ==
+= 1.0.0 (Unreleased) =
+* Initial Release
