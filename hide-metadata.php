@@ -5,7 +5,7 @@
  * Plugin URI: http://catchplugins.com/plugins/hide-metadata
  * Author: Catch Plugins
  * Author URI: http://catchplugins.com/
- * Version: 1.1
+ * Version: 1.2
  * License: GPL2
  * Text Domain: hide-metadata
  * Domain Path: /languages
@@ -28,7 +28,7 @@
 	Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-define( 'HIDE_METADATA_VERSION', '1.1' );
+define( 'HIDE_METADATA_VERSION', '1.2' );
 
 class Hide_Metadata {
 	private $plugin_name;
@@ -49,7 +49,7 @@ class Hide_Metadata {
 
 		add_filter( 'plugin_action_links', array( $this, 'action_links' ), 10, 2 );
 
-		if ( 'php' == $this->options['hide_by'] ) {
+		if ( 'php' === $this->options['hide_by'] ) {
 			add_action( 'loop_start', array( $this, 'remove_php' ) );
 		}
 		add_action( 'wp_head', array( $this, 'css_filter_option' ) );
@@ -61,7 +61,7 @@ class Hide_Metadata {
 	 * @since    1.0.0
 	 */
 	function enqueue_styles() {
-		if ( isset( $_GET['page'] ) && 'hide-metadata' == $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'hide-metadata' === $_GET['page'] ) {
 			wp_enqueue_style( $this->plugin_name . '-display-dashboard', plugin_dir_url( __FILE__ ) . 'css/admin-dashboard.css', array(), $this->version, 'all' );
 		}
 	}
@@ -72,7 +72,7 @@ class Hide_Metadata {
 	 * @since    1.0.0
 	 */
 	function enqueue_scripts() {
-		if ( isset( $_GET['page'] ) && 'hide-metadata' == $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'hide-metadata' === $_GET['page'] ) {
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/hide-metadata-admin.js', array( 'jquery', 'matchHeight', 'jquery-ui-tooltip' ), $this->version, false );
 
 			wp_enqueue_script( 'matchHeight', plugin_dir_url( __FILE__ ) . 'js/jquery-matchHeight.min.js', array( 'jquery' ), $this->version, false );
@@ -164,48 +164,48 @@ class Hide_Metadata {
 		$options = hide_metadata_get_options();
 
 		// Hide author CSS
-		if ( 1 == $options['hide_author'] && 'css' == $options['hide_by'] ) {
-			$css .= '.entry-meta .byline,
-				.entry-header .entry-meta > span.byline {
-				    display: none;
-				}';
+		if ( 1 == $options['hide_author'] && 'css' === $options['hide_by'] ) {
+			$css .= ".entry-meta .byline,
+.entry-header .entry-meta > span.byline {
+	display: none;
+}\n";
 		}
 
 		// Hide date CSS
-		if ( 1 == $options['hide_date'] && 'css' == $options['hide_by'] ) {
-			$css .= '.entry-meta .posted-on,
-				.entry-header .entry-meta > span.posted-on {
-				    display: none;
-				}';
+		if ( 1 == $options['hide_date'] && 'css' === $options['hide_by'] ) {
+			$css .= ".entry-meta .posted-on,
+.entry-header .entry-meta > span.posted-on {
+	display: none;
+}\n";
 		}
 
 		// Hide author
-		if ( 1 == $options['hide_author'] && 'php' == $options['hide_by'] ) {
-			$css .= '.entry-meta .byline:before,
-					.entry-header .entry-meta span.byline:before,
-					.entry-meta .byline:after,
-					.entry-header .entry-meta span.byline:after,
-					.single .byline, .group-blog .byline,
-					.entry-meta .byline,
-					.entry-header .entry-meta > span.byline {
-					    content: "";
-					    display: none;
-						margin: 0;
-					}';
+		if ( 1 == $options['hide_author'] && 'php' === $options['hide_by'] ) {
+			$css .= ".entry-meta .byline:before,
+.entry-header .entry-meta span.byline:before,
+.entry-meta .byline:after,
+.entry-header .entry-meta span.byline:after,
+.single .byline, .group-blog .byline,
+.entry-meta .byline,
+.entry-header .entry-meta > span.byline {
+	content: '';
+	display: none;
+	margin: 0;
+}\n";
 		}
 
 		// Hide date
-		if ( 1 == $options['hide_date'] && 'php' == $options['hide_by'] ) {
-			$css .= '.entry-meta .posted-on:before,
-					.entry-header .entry-meta > span.posted-on:before,
-					.entry-meta .posted-on:after,
-					.entry-header .entry-meta > span.posted-on:after,
-					.entry-meta .posted-on,
-					.entry-header .entry-meta > span.posted-on {
-					    content: "";
-					    display: none;
-						margin: 0;
-					}';
+		if ( 1 == $options['hide_date'] && 'php' === $options['hide_by'] ) {
+			$css .= ".entry-meta .posted-on:before,
+.entry-header .entry-meta > span.posted-on:before,
+.entry-meta .posted-on:after,
+.entry-header .entry-meta > span.posted-on:after,
+.entry-meta .posted-on,
+.entry-header .entry-meta > span.posted-on {
+	content: '';
+	display: none;
+	margin: 0;
+}\n";
 		}
 
 		return $css;
@@ -214,8 +214,9 @@ class Hide_Metadata {
 	//Removal using css
 
 	function inline_style() {
-		if ( ! empty( $this->hide_by_css() ) ) {
-			echo '<style>/* CSS added by Hide Metadata Plugin */' . $this->hide_by_css() . '</style>';
+		$css = $this->hide_by_css();
+		if ( ! empty( $css ) ) {
+			echo "<style>\n\n/* CSS added by Hide Metadata Plugin */\n\n" . wp_strip_all_tags( $css ) . "</style>\n";
 		}
 	}
 
@@ -245,7 +246,7 @@ class Hide_Metadata {
 
 	function add_plugin_meta_links( $meta_fields, $file ) {
 
-		if ( $file == plugin_basename( __FILE__ ) ) {
+		if ( $file === plugin_basename( __FILE__ ) ) {
 
 			$meta_fields[] = "<a href='https://catchplugins.com/support-forum/forum/hide-metadata/' target='_blank'>Support Forum</a>";
 			$meta_fields[] = "<a href='https://wordpress.org/support/plugin/hide-metadata/reviews#new-post' target='_blank' title='Rate'>
@@ -282,7 +283,7 @@ function hide_metadata_default_options( $option = null ) {
 		'hide_date'   => 0,
 	);
 
-	if ( null == $option ) {
+	if ( null === $option ) {
 		return apply_filters( 'hide_metadata_options', $default_options );
 	} else {
 		return $default_options[ $option ];

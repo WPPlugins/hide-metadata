@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/hide-metadata/
 Tags: hide, hide author, show hide author, hide posted-on, date, byline, author, hide meta
 Requires at least: 4.8
-Tested up to: 5.4
+Tested up to: 5.6
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -38,6 +38,11 @@ Not so easy way (via FTP) :
 * Go to **Hide/Remove Metadata** from Dashboard menu
 
 == Changelog ==
+= 1.2 (Released: August 11, 2020) =
+* Bug fixed: PHP version backward compatibility (Reported by: dundeeuniversity )
+* Bug fixed: Used appropriate escaping for CSS output
+* Compatibility check up to version 5.5
+
 = 1.1 (Released: March 17, 2020) =
 * Compatibility check up to version 5.4
 
