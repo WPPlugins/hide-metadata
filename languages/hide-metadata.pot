@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hide/Remove Metadata\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
-"POT-Creation-Date: 2020-08-11 20:09-0400\n"
+"POT-Creation-Date: 2020-12-17 17:42-0500\n"
 "PO-Revision-Date: 2016-12-12 09:23-0500\n"
 "Last-Translator: Sakin Shrestha <info@catchplugins.com>\n"
 "Language-Team: Catch Plugins <info@catchplugins.com>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 2.4.1\n"
+"X-Generator: Poedit 2.4.2\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;esc_attr_e;esc_attr__;_nx;_x;"
 "esc_html_e;esc_html__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_n_noop:1,2;"
 "__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
@@ -22,17 +22,21 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: ..\n"
 
-#: ../hide-metadata.php:93 ../partials/dashboard-display.php:19
+#: ../hide-metadata.php:94 ../partials/dashboard-display.php:19
 msgid "Settings"
 msgstr ""
 
-#: ../hide-metadata.php:106 ../hide-metadata.php:107
+#: ../hide-metadata.php:108 ../hide-metadata.php:109
 #: ../partials/admin-display.php:18
 msgid "Hide/Remove Metadata"
 msgstr ""
 
 #: ../hide-metadata.php:122
 msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: ../hide-metadata.php:151
+msgid "Invalid Nonce"
 msgstr ""
 
 #: ../partials/admin-display.php:20
@@ -135,29 +139,29 @@ msgstr ""
 msgid "Plugin Options Saved."
 msgstr ""
 
-#: ../partials/dashboard-display.php:41
+#: ../partials/dashboard-display.php:42
 msgid "Hide By"
 msgstr ""
 
-#: ../partials/dashboard-display.php:45
+#: ../partials/dashboard-display.php:46
 msgid "CSS"
 msgstr ""
 
-#: ../partials/dashboard-display.php:46
+#: ../partials/dashboard-display.php:47
 msgid "PHP"
 msgstr ""
 
-#: ../partials/dashboard-display.php:48
+#: ../partials/dashboard-display.php:49
 msgid ""
 "Whether you want to hide it with CSS only or you remove it from the Page/"
 "Code."
 msgstr ""
 
-#: ../partials/dashboard-display.php:52
+#: ../partials/dashboard-display.php:53
 msgid "Hide author"
 msgstr ""
 
-#: ../partials/dashboard-display.php:63
+#: ../partials/dashboard-display.php:64
 msgid "Hide published date"
 msgstr ""
 

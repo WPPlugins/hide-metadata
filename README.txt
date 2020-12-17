@@ -38,6 +38,11 @@ Not so easy way (via FTP) :
 * Go to **Hide/Remove Metadata** from Dashboard menu
 
 == Changelog ==
+
+= 1.2.1 (Released: December 17, 2020) =
+* Bug Fixed: Option not saving on first save
+* Updated: Moved plugin menu under tools menu in dashboard
+
 = 1.2 (Released: August 11, 2020) =
 * Bug fixed: PHP version backward compatibility (Reported by: dundeeuniversity )
 * Bug fixed: Used appropriate escaping for CSS output

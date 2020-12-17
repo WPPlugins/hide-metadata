@@ -5,7 +5,7 @@
  * Plugin URI: http://catchplugins.com/plugins/hide-metadata
  * Author: Catch Plugins
  * Author URI: http://catchplugins.com/
- * Version: 1.2
+ * Version: 1.2.1
  * License: GPL2
  * Text Domain: hide-metadata
  * Domain Path: /languages
@@ -28,7 +28,8 @@
 	Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-define( 'HIDE_METADATA_VERSION', '1.2' );
+define( 'HIDE_METADATA_VERSION', '1.2.1' );
+define( 'HIDE_METADATA_BASENAME', plugin_basename( __FILE__ ) );
 
 class Hide_Metadata {
 	private $plugin_name;
@@ -101,15 +102,14 @@ class Hide_Metadata {
 	 * Add settings menu
 	 */
 	function add_plugin_settings_menu() {
-		// Add Main Menu
-		add_menu_page(
+		// Add menu under tools
+		add_submenu_page(
+			'tools.php',
 			esc_html__( 'Hide/Remove Metadata', 'hide-metadata' ),
 			esc_html__( 'Hide/Remove Metadata', 'hide-metadata' ),
 			'manage_options',
 			'hide-metadata',
-			array( $this, 'settings_page' ),
-			'dashicons-visibility',
-			'99.01564'
+			array( $this, 'settings_page' )
 		);
 	}
 
@@ -134,6 +134,7 @@ class Hide_Metadata {
 	}
 
 	public function sanitize_callback( $input ) {
+
 		if ( isset( $input['reset'] ) && $input['reset'] ) {
 			//If reset, restore defaults
 			return hide_metadata_default_options();
@@ -143,18 +144,21 @@ class Hide_Metadata {
 
 		// Verify the nonce before proceeding.
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )
-			|| ( ! isset( $_POST['hide_metadata_nounce'] )
-			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hide_metadata_nounce'] ) ), basename( __FILE__ ) ) )
-			|| ( ! check_admin_referer( basename( __FILE__ ), 'hide_metadata_nounce' ) ) ) {
+			|| ( ! isset( $_POST['hide_metadata_nonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hide_metadata_nonce'] ) ), HIDE_METADATA_BASENAME ) )
+			|| ( ! check_admin_referer( HIDE_METADATA_BASENAME, 'hide_metadata_nonce' ) ) ) {
+
+			return esc_html__( 'Invalid Nonce', 'hide-metadata' );
+
+		} else {
 			if ( null !== $input ) {
 
 				$input['hide_by']     = sanitize_key( $input['hide_by'] );
-				$input['hide_author'] = ( isset( $input['hide_author'] ) && 'on' == $input['hide_author'] ) ? '1' : '0';
-				$input['hide_date']   = ( isset( $input['hide_date'] ) && 'on' == $input['hide_date'] ) ? '1' : '0';
+				$input['hide_author'] = ( isset( $input['hide_author'] ) && '1' === $input['hide_author'] ) ? '1' : '0';
+				$input['hide_date']   = ( isset( $input['hide_date'] ) && '1' === $input['hide_date'] ) ? '1' : '0';
 
-				return $input;
 			}
-			return 'Invalid Nonce';
+			return $input;
 		}
 	}
 
@@ -164,48 +168,49 @@ class Hide_Metadata {
 		$options = hide_metadata_get_options();
 
 		// Hide author CSS
-		if ( 1 == $options['hide_author'] && 'css' === $options['hide_by'] ) {
+		if ( '1' === $options['hide_author'] && 'css' === $options['hide_by'] ) {
 			$css .= ".entry-meta .byline,
-.entry-header .entry-meta > span.byline {
-	display: none;
-}\n";
+			.entry-meta .by-author,
+			.entry-header .entry-meta > span.byline {
+				display: none;
+			}\n";
 		}
 
 		// Hide date CSS
-		if ( 1 == $options['hide_date'] && 'css' === $options['hide_by'] ) {
+		if ( '1' === $options['hide_date'] && 'css' === $options['hide_by'] ) {
 			$css .= ".entry-meta .posted-on,
-.entry-header .entry-meta > span.posted-on {
-	display: none;
-}\n";
+			.entry-header .entry-meta > span.posted-on {
+				display: none;
+			}\n";
 		}
 
 		// Hide author
-		if ( 1 == $options['hide_author'] && 'php' === $options['hide_by'] ) {
+		if ( '1' === $options['hide_author'] && 'php' === $options['hide_by'] ) {
 			$css .= ".entry-meta .byline:before,
-.entry-header .entry-meta span.byline:before,
-.entry-meta .byline:after,
-.entry-header .entry-meta span.byline:after,
-.single .byline, .group-blog .byline,
-.entry-meta .byline,
-.entry-header .entry-meta > span.byline {
-	content: '';
-	display: none;
-	margin: 0;
-}\n";
+			.entry-header .entry-meta span.byline:before,
+			.entry-meta .byline:after,
+			.entry-header .entry-meta span.byline:after,
+			.single .byline, .group-blog .byline,
+			.entry-meta .byline,
+			.entry-header .entry-meta > span.byline {
+				content: '';
+				display: none;
+				margin: 0;
+			}\n";
 		}
 
 		// Hide date
-		if ( 1 == $options['hide_date'] && 'php' === $options['hide_by'] ) {
+		if ( '1' == $options['hide_date'] && 'php' === $options['hide_by'] ) {
 			$css .= ".entry-meta .posted-on:before,
-.entry-header .entry-meta > span.posted-on:before,
-.entry-meta .posted-on:after,
-.entry-header .entry-meta > span.posted-on:after,
-.entry-meta .posted-on,
-.entry-header .entry-meta > span.posted-on {
-	content: '';
-	display: none;
-	margin: 0;
-}\n";
+			.entry-header .entry-meta > span.posted-on:before,
+			.entry-meta .posted-on:after,
+			.entry-header .entry-meta > span.posted-on:after,
+			.entry-meta .posted-on,
+			.entry-header .entry-meta > span.posted-on {
+				content: '';
+				display: none;
+				margin: 0;
+			}\n";
 		}
 
 		return $css;
@@ -223,13 +228,13 @@ class Hide_Metadata {
 	function remove_php() {
 		$options = hide_metadata_get_options();
 
-		if ( 1 == $options['hide_author'] ) {
+		if ( true === $options['hide_author'] ) {
 			add_filter( 'the_author', '__return_false' );
 			add_filter( 'get_the_author', '__return_false' );
 			add_filter( 'author_link', '__return_false' );
 		}
 
-		if ( 1 == $options['hide_date'] ) {
+		if ( true === $options['hide_date'] ) {
 			add_filter( 'the_date', '__return_false' );
 			add_filter( 'the_time', '__return_false' );
 			add_filter( 'the_modified_date', '__return_false' );
@@ -241,12 +246,12 @@ class Hide_Metadata {
 	}
 
 	function css_filter_option() {
-			$this->inline_style();
+		$this->inline_style();
 	}
 
 	function add_plugin_meta_links( $meta_fields, $file ) {
 
-		if ( $file === plugin_basename( __FILE__ ) ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
 
 			$meta_fields[] = "<a href='https://catchplugins.com/support-forum/forum/hide-metadata/' target='_blank'>Support Forum</a>";
 			$meta_fields[] = "<a href='https://wordpress.org/support/plugin/hide-metadata/reviews#new-post' target='_blank' title='Rate'>
@@ -279,8 +284,8 @@ new Hide_Metadata();
 function hide_metadata_default_options( $option = null ) {
 	$default_options = array(
 		'hide_by'     => 'css',
-		'hide_author' => 0,
-		'hide_date'   => 0,
+		'hide_author' => '0',
+		'hide_date'   => '0',
 	);
 
 	if ( null === $option ) {
