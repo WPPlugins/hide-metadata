@@ -39,6 +39,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.2.2 (Released: December 22, 2020) =
+* Bug Fixed: option type check issue
+
 = 1.2.1 (Released: December 17, 2020) =
 * Bug Fixed: Option not saving on first save
 * Updated: Moved plugin menu under tools menu in dashboard

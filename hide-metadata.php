@@ -5,7 +5,7 @@
  * Plugin URI: http://catchplugins.com/plugins/hide-metadata
  * Author: Catch Plugins
  * Author URI: http://catchplugins.com/
- * Version: 1.2.1
+ * Version: 1.2.2
  * License: GPL2
  * Text Domain: hide-metadata
  * Domain Path: /languages
@@ -28,7 +28,7 @@
 	Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-define( 'HIDE_METADATA_VERSION', '1.2.1' );
+define( 'HIDE_METADATA_VERSION', '1.2.2' );
 define( 'HIDE_METADATA_BASENAME', plugin_basename( __FILE__ ) );
 
 class Hide_Metadata {
@@ -52,6 +52,7 @@ class Hide_Metadata {
 
 		if ( 'php' === $this->options['hide_by'] ) {
 			add_action( 'loop_start', array( $this, 'remove_php' ) );
+			add_action( 'init', array( $this, 'remove_php' ) );
 		}
 		add_action( 'wp_head', array( $this, 'css_filter_option' ) );
 	}
@@ -200,7 +201,7 @@ class Hide_Metadata {
 		}
 
 		// Hide date
-		if ( '1' == $options['hide_date'] && 'php' === $options['hide_by'] ) {
+		if ( '1' === $options['hide_date'] && 'php' === $options['hide_by'] ) {
 			$css .= ".entry-meta .posted-on:before,
 			.entry-header .entry-meta > span.posted-on:before,
 			.entry-meta .posted-on:after,
@@ -228,13 +229,13 @@ class Hide_Metadata {
 	function remove_php() {
 		$options = hide_metadata_get_options();
 
-		if ( true === $options['hide_author'] ) {
+		if ( '1' === $options['hide_author'] ) {
 			add_filter( 'the_author', '__return_false' );
 			add_filter( 'get_the_author', '__return_false' );
 			add_filter( 'author_link', '__return_false' );
 		}
 
-		if ( true === $options['hide_date'] ) {
+		if ( '1' === $options['hide_date'] ) {
 			add_filter( 'the_date', '__return_false' );
 			add_filter( 'the_time', '__return_false' );
 			add_filter( 'the_modified_date', '__return_false' );
