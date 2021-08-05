@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/hide-metadata/
 Tags: hide, hide author, show hide author, hide posted-on, date, byline, author, hide meta
 Requires at least: 4.8
-Tested up to: 5.7
+Tested up to: 5.8
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -38,6 +38,12 @@ Not so easy way (via FTP) :
 * Go to **Hide/Remove Metadata** from Dashboard menu
 
 == Changelog ==
+
+= 1.2.4 (Released: August 05, 2021) =
+* Bug Fixed: User icon still showing when PHP is selected.
+* Bug Fixed: User still showing when CSS is selected.
+* Compatibility check up to version 5.8
+
 = 1.2.3 (Released: March 07, 2021) =
 * Compatibility check up to version 5.7
 

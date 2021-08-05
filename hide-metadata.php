@@ -5,7 +5,7 @@
  * Plugin URI: http://catchplugins.com/plugins/hide-metadata
  * Author: Catch Plugins
  * Author URI: http://catchplugins.com/
- * Version: 1.2.3
+ * Version: 1.2.4
  * License: GPL2
  * Text Domain: hide-metadata
  * Domain Path: /languages
@@ -28,7 +28,7 @@
 	Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-define( 'HIDE_METADATA_VERSION', '1.2.3' );
+define( 'HIDE_METADATA_VERSION', '1.2.4' );
 define( 'HIDE_METADATA_BASENAME', plugin_basename( __FILE__ ) );
 
 class Hide_Metadata {
@@ -137,7 +137,7 @@ class Hide_Metadata {
 	public function sanitize_callback( $input ) {
 
 		if ( isset( $input['reset'] ) && $input['reset'] ) {
-			//If reset, restore defaults
+			// If reset, restore defaults
 			return hide_metadata_default_options();
 		}
 		$message = null;
@@ -167,12 +167,12 @@ class Hide_Metadata {
 
 		$css     = '';
 		$options = hide_metadata_get_options();
-
 		// Hide author CSS
 		if ( '1' === $options['hide_author'] && 'css' === $options['hide_by'] ) {
 			$css .= ".entry-meta .byline,
 			.entry-meta .by-author,
-			.entry-header .entry-meta > span.byline {
+			.entry-header .entry-meta > span.byline,
+			.entry-meta .author.vcard {
 				display: none;
 			}\n";
 		}
@@ -193,7 +193,8 @@ class Hide_Metadata {
 			.entry-header .entry-meta span.byline:after,
 			.single .byline, .group-blog .byline,
 			.entry-meta .byline,
-			.entry-header .entry-meta > span.byline {
+			.entry-header .entry-meta > span.byline,
+			.entry-meta .author.vcard  {
 				content: '';
 				display: none;
 				margin: 0;
@@ -217,7 +218,7 @@ class Hide_Metadata {
 		return $css;
 	}
 
-	//Removal using css
+	// Removal using css
 
 	function inline_style() {
 		$css = $this->hide_by_css();
